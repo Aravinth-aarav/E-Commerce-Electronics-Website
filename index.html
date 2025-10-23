@@ -47,10 +47,12 @@
         flex-shrink: 0; /* Prevent logo from shrinking */
       }
 
+      /* ===== MODIFIED: Added position:relative ===== */
       .search-box {
         flex-grow: 1; /* Allow search box to take available space */
         display: flex;
         justify-content: center; /* Center the input within */
+        position: relative; /* Added to position the search history dropdown */
       }
 
       .search-box input {
@@ -63,6 +65,62 @@
         outline: none;
         margin-left: 0; /* Removed fixed margin */
       }
+
+      /* ===== NEW: Search History Dropdown Styles ===== */
+      #searchHistoryDropdown {
+        display: none; /* Hidden by default */
+        position: absolute;
+        top: 100%; /* Position right below the search bar */
+        left: 50%; /* Center relative to parent */
+        transform: translateX(-50%); /* Fine-tune centering */
+        width: 100%;
+        max-width: 350px; /* Match the search input's max-width */
+        background: white;
+        color: black;
+        border: 1px solid #ddd;
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        z-index: 110;
+        padding-top: 5px;
+        padding-bottom: 5px;
+        overflow: hidden; /* Ensures rounded corners apply to children */
+      }
+
+      .history-item {
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .history-item:hover {
+        background: #f0f0f0;
+      }
+
+      #clearHistoryBtn {
+        display: block;
+        width: 100%;
+        border: none;
+        background: #f4f4f4;
+        color: #e63946;
+        padding: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 13px;
+        border-top: 1px solid #eee;
+      }
+
+      #clearHistoryBtn:hover {
+        background: #e63946;
+        color: white;
+      }
+
+      .history-empty {
+        padding: 10px 20px;
+        color: #888;
+        font-style: italic;
+        font-size: 14px;
+      }
+      /* ===== END: Search History Styles ===== */
 
       .menu-list {
         display: flex;
@@ -461,7 +519,8 @@
       }
       /* ===== END: Order History Styles ===== */
 
-      /* ===== 7. MODAL STYLES (CART, CUSTOMER DETAILS, PAYMENT) ===== */
+      /* ===== 7. MODAL STYLES (CART, CUSTOMER DETAILS, PAYMENT, FEEDBACK) ===== */
+      /* General Modal Style */
       .modal {
         display: none; /* Hidden by default */
         position: fixed;
@@ -474,6 +533,7 @@
         backdrop-filter: blur(5px);
         overflow-y: auto; /* Allow scrolling for small screens */
       }
+      /* General Modal Content Style */
       .modal-content {
         position: absolute;
         top: 50%;
@@ -483,9 +543,10 @@
         padding: 50px;
         border-radius: 25px;
         max-width: 700px;
-        width: 100%;
+        width: 90%; /* Use percentage for better responsiveness */
         box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
       }
+      /* General Modal Header */
       .modal-header {
         display: flex;
         justify-content: space-between;
@@ -498,6 +559,7 @@
         color: #1a5f7a;
         margin: 0;
       }
+      /* General Close Button */
       .close-btn {
         background: none;
         border: none;
@@ -599,22 +661,34 @@
       }
 
       /* Customer Details Form Styles */
-      .customer-form .form-group {
+      /* These .form-group styles will be reused by the auto feedback form */
+      .form-group {
         margin-bottom: 15px;
       }
-      .customer-form label {
+      .form-group label {
         display: block;
         margin-bottom: 5px;
         font-weight: 500;
         color: #333;
       }
-      .customer-form input,
-      .customer-form textarea {
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
         width: 100%;
         padding: 12px;
         border: 1px solid #ccc;
         border-radius: 8px;
         font-size: 1rem;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Ensure consistent font */
+      }
+      .form-group textarea {
+        resize: vertical; /* Allow vertical resize */
+        min-height: 80px;
+      }
+      /* Specific styles for customer form inputs if needed */
+      .customer-form .form-group input,
+      .customer-form .form-group textarea {
+        /* Already covered by general .form-group styles */
       }
       .form-submit-btn {
         width: 100%;
@@ -762,6 +836,69 @@
         font-size: 14px;
       }
 
+      /* ===== REMOVED: Standalone Feedback Form Section Styles ===== */
+      /* The form is now inside a modal */
+
+      /* ===== NEW: Auto Feedback Modal Styles ===== */
+      #autoFeedbackModal .modal-content {
+        /* Uses general modal content styles */
+        max-width: 700px; /* Match customer details */
+      }
+      /* Auto Feedback form styles (inherits .form-group) */
+      #autoFeedbackForm {
+        /* No specific styles needed unless different from customer form */
+      }
+      /* Style for read-only product field */
+      #autoFeedbackProduct {
+        background-color: #e9ecef; /* Light grey background */
+        cursor: not-allowed; /* Indicate it's not editable */
+      }
+      /* Submit button for auto feedback (inherits general button style) */
+      .btn-submit-auto-feedback {
+        width: 100%;
+        padding: 15px;
+        background: #1a5f7a; /* Matches 'Proceed to Payment' */
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.3s;
+        margin-top: 10px;
+      }
+      .btn-submit-auto-feedback:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 20px rgba(26, 95, 122, 0.4);
+      }
+
+      /* ===== MODIFIED: Thank You Modal Styles ===== */
+      /* This modal (#feedbackModal) is now ONLY for the "Thank you" popup */
+      #feedbackModal .modal-content {
+        max-width: 400px; /* Smaller popup */
+        padding: 30px;
+        text-align: center;
+      }
+      #feedbackModal h2 {
+        color: #1a5f7a;
+        margin-bottom: 20px;
+      }
+      #feedbackModal .btn-ok {
+        padding: 10px 30px;
+        background: #1a5f7a;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1rem;
+        transition: all 0.3s;
+      }
+      #feedbackModal .btn-ok:hover {
+        transform: scale(1.05);
+      }
+      /* ===== END: Modified Feedback Styles ===== */
+
       /* ===== 10. Responsive Media Queries (MODIFIED) ===== */
 
       /* For smaller laptops and tablets */
@@ -776,6 +913,13 @@
         }
         .search-box input {
           max-width: 500px;
+        }
+        #searchHistoryDropdown {
+          max-width: 500px;
+        }
+        /* Adjust modal width */
+        .modal-content {
+          width: 85%;
         }
       }
 
@@ -795,6 +939,11 @@
         .product-card {
           width: 100%;
         }
+        /* Adjust modal width */
+        .modal-content {
+          width: 90%;
+          padding: 40px 30px;
+        }
       }
 
       /* For mobile phones */
@@ -804,7 +953,6 @@
           gap: 15px;
           padding: 20px;
         }
-        /* Reset ordering for column layout */
         .search-box,
         .cart-container {
           order: 0;
@@ -812,6 +960,9 @@
           justify-content: center;
         }
         .search-box input {
+          max-width: 100%;
+        }
+        #searchHistoryDropdown {
           max-width: 100%;
         }
         .product-list {
@@ -823,8 +974,14 @@
         .instructions p {
           font-size: 1.1rem;
         }
+        /* Adjust modal padding */
         .modal-content {
-          padding: 25px 20px;
+          padding: 30px 20px;
+          width: 95%;
+        }
+        #feedbackModal .modal-content {
+          /* Specific adjustment for Thank You popup */
+          padding: 25px 15px;
         }
       }
     </style>
@@ -836,19 +993,20 @@
     <!-- Navbar Section -->
     <div class="navbar">
       <h2>Aᴀʀᴀᴠ Store</h2>
+      <!-- Search Box with History Dropdown -->
       <div class="search-box">
         <input
           type="text"
           placeholder="Search for products..."
           id="searchInput"
-          onkeyup="searchProducts()"
+          onkeyup="handleSearchInput(event)"
+          onfocus="showSearchHistory()"
+          onblur="setTimeout(hideSearchHistory, 200)"
+          autocomplete="off"
         />
+        <div id="searchHistoryDropdown"></div>
       </div>
-      <!-- <ul class="menu-list">
-        <li><a href="Main Project.html">Home</a></li>
-        <li><a href="deepseek.html">Login</a></li>
-        <li><a href="signup1.html">Signup</a></li>
-      </ul> -->
+      <!-- Cart Icon -->
       <div class="cart-container" onclick="toggleCart()">
         <div class="cart-icon">
           🛒
@@ -873,7 +1031,7 @@
         </ul>
       </div>
 
-      <!-- Main content for displaying products -->
+      <!-- Main content (Products, Instructions, Order History) -->
       <div class="main-content">
         <div class="instructions" id="instructions">
           <h2>Welcome to Aarav Store</h2>
@@ -883,31 +1041,22 @@
             search bar above.
           </p>
         </div>
-
-        <!-- This container will show sub-categories -->
         <div class="category-container" id="categoryContainer"></div>
-
-        <!-- This section will show product details -->
         <div class="details-section" id="detailsSection"></div>
-
-        <!-- START: NEW Order History Section -->
-        <div class="order-history-section" id="orderHistorySection">
-          <!-- Order history will be dynamically inserted here -->
-        </div>
-        <!-- END: NEW Order History Section -->
+        <div class="order-history-section" id="orderHistorySection"></div>
       </div>
     </div>
 
-    <!-- Cart Modal (Pop-up) -->
+    <!-- Modals -->
+
+    <!-- Cart Modal -->
     <div class="modal" id="cartModal">
       <div class="modal-content">
         <div class="modal-header">
           <h2>Your Shopping Cart</h2>
           <button class="close-btn" onclick="closeCart()">✕</button>
         </div>
-        <div class="cart-items" id="cartItems">
-          <!-- Cart items will be dynamically inserted here -->
-        </div>
+        <div class="cart-items" id="cartItems"></div>
         <div class="cart-footer">
           <div class="cart-total">
             <span>Total:</span>
@@ -964,8 +1113,8 @@
           <h2>Select Payment Method</h2>
           <button class="close-btn" onclick="closePaymentModal()">✕</button>
         </div>
-
         <div class="payment-tabs">
+          <!-- Payment Tabs -->
           <button
             class="payment-tab-btn active"
             onclick="showPaymentOption(this, 'upi')"
@@ -991,9 +1140,8 @@
             Scan to Pay
           </button>
         </div>
-
         <div class="payment-content-area">
-          <!-- UPI Form -->
+          <!-- Payment Content Areas (UPI, Card, COD, Scan) -->
           <div id="upiContent" class="payment-content active">
             <h4>Pay using UPI</h4>
             <div class="form-group">
@@ -1004,8 +1152,6 @@
               Verify & Pay
             </button>
           </div>
-
-          <!-- Card Form -->
           <div id="cardContent" class="payment-content">
             <h4>Enter Card Details</h4>
             <div class="form-group">
@@ -1028,8 +1174,6 @@
               Pay Now
             </button>
           </div>
-
-          <!-- COD Form -->
           <div id="codContent" class="payment-content">
             <h4>Confirm Delivery Address</h4>
             <div class="form-group">
@@ -1038,7 +1182,6 @@
                 id="codAddress"
                 rows="3"
                 placeholder="Re-enter your full address for confirmation"
-                style="padding: 100px"
               ></textarea>
             </div>
             <button
@@ -1048,11 +1191,9 @@
               Confirm Order
             </button>
           </div>
-
-          <!-- Scan to Pay -->
           <div id="scanContent" class="payment-content">
             <h4>Scan QR Code to Pay</h4>
-            <img src="gpay.jpeg" alt="QR Code to scan and pay" />
+            <img src="qr code.jpg" alt="QR Code to scan and pay" />
             <p>After scanning, click 'Done' to confirm your order.</p>
             <button
               class="form-submit-btn"
@@ -1065,22 +1206,77 @@
       </div>
     </div>
 
+    <!-- ===== NEW: Auto Feedback Modal ===== -->
+    <!-- This modal contains the feedback form that appears after an order -->
+    <div class="modal" id="autoFeedbackModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Share Your Feedback</h2>
+          <button class="close-btn" onclick="closeAutoFeedbackForm()">✕</button>
+        </div>
+        <!-- The form previously in the <section> is now here -->
+        <form id="autoFeedbackForm" onsubmit="handleAutoFeedbackSubmit(event)">
+          <div class="form-group">
+            <label for="autoFeedbackName">Name</label>
+            <input type="text" id="autoFeedbackName" required />
+          </div>
+          <div class="form-group">
+            <label for="autoFeedbackEmail">Email</label>
+            <input type="email" id="autoFeedbackEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="autoFeedbackProduct">Product(s) Ordered</label>
+            <!-- Made readonly, value will be set by JS -->
+            <input type="text" id="autoFeedbackProduct" readonly />
+          </div>
+          <div class="form-group">
+            <label for="autoFeedbackRating">Rating</label>
+            <select id="autoFeedbackRating" required>
+              <option value="">-- Select a Rating --</option>
+              <option value="5">⭐⭐⭐⭐⭐ (Excellent)</option>
+              <option value="4">⭐⭐⭐⭐ (Good)</option>
+              <option value="3">⭐⭐⭐ (Average)</option>
+              <option value="2">⭐⭐ (Poor)</option>
+              <option value="1">⭐ (Very Poor)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="autoFeedbackComments">Comments</label>
+            <textarea
+              id="autoFeedbackComments"
+              rows="4"
+              placeholder="Tell us about your product & website experience..."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-submit-auto-feedback">
+            Submit Feedback
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===== Thank You Popup Modal ===== -->
+    <!-- This modal (#feedbackModal) is ONLY for the thank you message -->
+    <div class="modal" id="feedbackModal">
+      <div class="modal-content">
+        <h2>Thank you for your feedback!</h2>
+        <button class="btn-ok" onclick="closeThankYouPopup()">OK</button>
+      </div>
+    </div>
+
     <!-- Footer Section -->
     <footer>© 2025 Aᴀʀᴀᴠ Store. All Rights Reserved.</footer>
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
       // ===== IMPORTANT NOTE FOR LOCAL DEVELOPMENT =====
-      // This project uses `localStorage` to save the order history.
-      // `localStorage` may not work correctly if you open this HTML file
-      // directly in your browser (e.g., file:///.../index.html).
-      //
-      // TO FIX THIS: Please run this file using a local server.
-      // An easy way to do this in VS Code is to install the "Live Server"
-      // extension, then right-click this file and choose "Open with Live Server".
+      // This project uses `localStorage`. It may not work correctly if you open
+      // this HTML file directly. Use a local server (like VS Code Live Server).
 
       // ===== 1. GLOBAL VARIABLES & DATA =====
       const productData = {
+        /* Product data remains the same... */
         electronics: {
           name: "Electronics",
           subcategories: [
@@ -2188,22 +2384,24 @@
         },
       };
       let cart = [];
-      let checkoutItems = [];
+      let checkoutItems = []; // Stores items for the current checkout/feedback
       let isBuyNowFlow = false;
       let orderHistory = [];
+      let searchHistory = [];
 
       // ===== 2. INITIALIZATION =====
       window.onload = () => {
         showHomePage();
         loadOrderHistory();
+        loadSearchHistory();
       };
 
       // ===== 3. UI DISPLAY FUNCTIONS =====
       function hideAllSections() {
         document.getElementById("instructions").style.display = "none";
         const categoryContainer = document.getElementById("categoryContainer");
-        categoryContainer.style.display = "none"; // Hide the container itself
-        categoryContainer.innerHTML = ""; // Clear its contents
+        categoryContainer.style.display = "none";
+        categoryContainer.innerHTML = "";
         document.getElementById("detailsSection").style.display = "none";
         document.getElementById("orderHistorySection").style.display = "none";
       }
@@ -2216,7 +2414,7 @@
       function showCategory(categoryType) {
         hideAllSections();
         const categoryContainer = document.getElementById("categoryContainer");
-        categoryContainer.style.display = "grid"; // Explicitly set display back to grid
+        categoryContainer.style.display = "grid";
         const category = productData[categoryType];
         if (!category) return;
 
@@ -2232,14 +2430,12 @@
       function showSubcategoryProducts(subcategory, categoryName) {
         hideAllSections();
         const detailsSection = document.getElementById("detailsSection");
-        detailsSection.innerHTML = `
-        <button class="back-button" onclick="showCategory(getCategoryKeyByName('${categoryName}'))">← Back to ${categoryName}</button>
-        <h3 style="text-align: center; font-size: 30px; color: black;">${subcategory.name}</h3>
-      `;
+        detailsSection.innerHTML = `<button class="back-button" onclick="showCategory(getCategoryKeyByName('${categoryName}'))">← Back to ${categoryName}</button> <h3 style="text-align: center; font-size: 30px; color: black;">${subcategory.name}</h3>`;
         let productList = document.createElement("div");
         productList.className = "product-list";
 
-        subcategory.products.slice(0, 6).forEach((product) => {
+        subcategory.products.forEach((product) => {
+          // Show all products, not just 6
           let stockClass = "stock-high",
             stockText = `${product.stock} in stock`;
           if (product.stock === 0) {
@@ -2255,25 +2451,27 @@
           const productCard = document.createElement("div");
           productCard.className = "product-card";
           productCard.innerHTML = `
-          <img src="${product.image}" alt="${product.name}" loading="lazy"/>
-          <h4>${product.name}</h4>
-          <div class="product-specs">${product.specs}</div>
-          <div class="product-price">${product.price}</div>
-          <div class="product-stock ${stockClass}">${stockText}</div>
-          <div class="product-buttons">
-            <button class="btn-buy-now ${
-              product.stock === 0 ? "btn-disabled" : ""
-            }" onclick="buyNow('${escapedProductName}', '${product.price}', '${
-            subcategory.name
-          }')" ${product.stock === 0 ? "disabled" : ""}>Buy Now</button>
-            <button class="btn-add-cart ${
-              product.stock === 0 ? "btn-disabled" : ""
-            }" onclick="addToCart('${escapedProductName}', '${
+            <img src="${product.image}" alt="${product.name}" loading="lazy"/>
+            <h4>${product.name}</h4>
+            <div class="product-specs">${product.specs}</div>
+            <div class="product-price">${product.price}</div>
+            <div class="product-stock ${stockClass}">${stockText}</div>
+            <div class="product-buttons">
+              <button class="btn-buy-now ${
+                product.stock === 0 ? "btn-disabled" : ""
+              }" onclick="buyNow('${escapedProductName}', '${
+            product.price
+          }', '${subcategory.name}')" ${
+            product.stock === 0 ? "disabled" : ""
+          }>Buy Now</button>
+              <button class="btn-add-cart ${
+                product.stock === 0 ? "btn-disabled" : ""
+              }" onclick="addToCart('${escapedProductName}', '${
             product.price
           }', '${subcategory.name}')" ${
             product.stock === 0 ? "disabled" : ""
           }>Add to Cart</button>
-          </div>`;
+            </div>`;
           productList.appendChild(productCard);
         });
         detailsSection.appendChild(productList);
@@ -2288,6 +2486,7 @@
           showNotification("Sorry, this item is out of stock!", "error");
           return;
         }
+        // Set items for checkout and potential feedback
         checkoutItems = [
           {
             name: productName,
@@ -2307,9 +2506,7 @@
           showNotification("Sorry, this item is out of stock!", "error");
           return;
         }
-
         const existingCartItem = cart.find((item) => item.name === productName);
-
         if (existingCartItem) {
           if (existingCartItem.quantity < product.stock) {
             existingCartItem.quantity++;
@@ -2365,12 +2562,13 @@
           showNotification("Your cart is empty!", "error");
           return;
         }
+        // Set items for checkout and potential feedback
         checkoutItems = [...cart];
         isBuyNowFlow = false;
         openCustomerDetailsModal();
       }
 
-      // ===== 5. CART & CHECKOUT MODAL MANAGEMENT =====
+      // ===== 5. MODAL MANAGEMENT (Cart, Customer, Payment, Feedback) =====
       function updateCartCount() {
         const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
         document.getElementById("cartCount").textContent = totalItems;
@@ -2394,45 +2592,36 @@
         const cartItemsContainer = document.getElementById("cartItems");
         const cartTotalElement = document.getElementById("cartTotal");
         let total = 0;
-
         if (cart.length === 0) {
           cartItemsContainer.innerHTML =
             '<p style="text-align:center; color:#666;">Your cart is empty.</p>';
           cartTotalElement.textContent = "₹0";
           return;
         }
-
         cartItemsContainer.innerHTML = "";
-
         cart.forEach((item, index) => {
           const itemPrice = parseInt(item.price.replace(/[₹,]/g, ""));
           total += itemPrice * item.quantity;
-
           const itemElement = document.createElement("div");
           itemElement.className = "cart-item";
           itemElement.innerHTML = `
-          <img src="${item.image}" alt="${item.name}" class="cart-item-img">
-          <div class="cart-item-details">
-              <h4>${item.name}</h4>
-              <p>${item.price}</p>
-          </div>
-          <div class="cart-item-actions">
+            <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+            <div class="cart-item-details"><h4>${item.name}</h4><p>${item.price}</p></div>
+            <div class="cart-item-actions">
               <div class="quantity-selector">
-                  <button class="quantity-btn" onclick="decreaseQuantity(${index})">-</button>
-                  <span class="quantity-display">${item.quantity}</span>
-                  <button class="quantity-btn" onclick="increaseQuantity(${index})">+</button>
+                <button class="quantity-btn" onclick="decreaseQuantity(${index})">-</button>
+                <span class="quantity-display">${item.quantity}</span>
+                <button class="quantity-btn" onclick="increaseQuantity(${index})">+</button>
               </div>
               <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
-          </div>
-        `;
+            </div>`;
           cartItemsContainer.appendChild(itemElement);
         });
-
         cartTotalElement.textContent = `₹${total.toLocaleString("en-IN")}`;
       }
 
       function openCustomerDetailsModal() {
-        closeCart();
+        closeCart(); // Close cart if open
         document.getElementById("customerDetailsModal").style.display = "block";
       }
 
@@ -2442,6 +2631,9 @@
 
       function handlePayment(event) {
         event.preventDefault();
+        // Optionally copy customer details to feedback form here if desired
+        // document.getElementById('autoFeedbackName').value = document.getElementById('fullName').value;
+        // document.getElementById('autoFeedbackEmail').value = document.getElementById('email').value;
         closeCustomerDetailsModal();
         document.getElementById("paymentModal").style.display = "block";
       }
@@ -2461,97 +2653,86 @@
         btnElement.classList.add("active");
       }
 
+      // ===== MODIFIED: Process Order & Trigger Feedback =====
       function processOrder(paymentMethod) {
+        // Show feedback form after successful order
+        const currentOrderItems = [...checkoutItems]; // Capture items for feedback
+
+        // --- Existing order processing logic ---
         const uniqueSubcategories = new Set();
-        checkoutItems.forEach((item) => {
+        currentOrderItems.forEach((item) => {
           const product = findProduct(item.name, item.subcategory);
           if (product && product.stock >= item.quantity) {
-            product.stock -= item.quantity;
+            product.stock -= item.quantity; // Deduct stock
             uniqueSubcategories.add(item.subcategory);
           }
         });
-
-        addOrderToHistory();
-
+        addOrderToHistory(currentOrderItems); // Pass items to history
         showNotification(
           `Order placed successfully via ${paymentMethod}!`,
           "success"
         );
-
         if (!isBuyNowFlow) {
-          cart = [];
+          cart = []; // Clear cart only if it wasn't a 'Buy Now'
           updateCartCount();
         }
-
         closePaymentModal();
         document.getElementById("customerForm").reset();
+        uniqueSubcategories.forEach((subName) => refreshProductView(subName));
+        // --- End of existing logic ---
+
+        // NEW: Show feedback form
+        showAutoFeedbackForm(currentOrderItems);
+
+        // Clear checkoutItems AFTER triggering feedback form
         checkoutItems = [];
         isBuyNowFlow = false;
-
-        uniqueSubcategories.forEach((subName) => refreshProductView(subName));
       }
 
-      // ===== START: Order History Functions =====
+      // ===== ORDER HISTORY FUNCTIONS (Modified to accept items) =====
       function showOrderHistory() {
         hideAllSections();
         const historySection = document.getElementById("orderHistorySection");
         let contentHTML =
           '<h3 style="text-align:center; margin-bottom: 20px;">Your Order History</h3>';
-
         if (orderHistory.length === 0) {
           contentHTML =
             '<h3 style="text-align:center;">You have no past orders.</h3>';
         } else {
           orderHistory.forEach((order) => {
+            /* Loop remains the same */
             const itemsHTML = order.items
               .map(
-                (item) => `
-              <div class="order-item">
-                <img src="${item.image}" alt="${item.name}" class="order-item-img">
-                <div class="order-item-details">
-                  <p><b>${item.name}</b></p>
-                  <p>Quantity: ${item.quantity}</p>
-                </div>
-                <p><b>${item.price}</b></p>
-              </div>`
+                (item) =>
+                  ` <div class="order-item"> <img src="${item.image}" alt="${item.name}" class="order-item-img"> <div class="order-item-details"> <p><b>${item.name}</b></p> <p>Quantity: ${item.quantity}</p> </div> <p><b>${item.price}</b></p> </div> `
               )
               .join("");
-
-            contentHTML += `
-              <div class="order-card">
-                <div class="order-header">
-                  <h4>Order ID: ${order.id}</h4>
-                  <span class="delivery-status status-${order.status
-                    .toLowerCase()
-                    .replace(/ /g, "-")}">
-                    ${order.status}
-                  </span>
-                </div>
-                <div class="order-items-list">${itemsHTML}</div>
-                <div class="order-footer">
-                   <button class="remove-order-btn" onclick="removeOrder(${
-                     order.id
-                   })">Remove Order</button>
-                  <span class="order-total">
-                    Total: ₹${order.total.toLocaleString("en-IN")}
-                  </span>
-                </div>
-              </div>`;
+            contentHTML += ` <div class="order-card"> <div class="order-header"> <h4>Order ID: ${
+              order.id
+            }</h4> <span class="delivery-status status-${order.status
+              .toLowerCase()
+              .replace(/ /g, "-")}"> ${
+              order.status
+            } </span> </div> <div class="order-items-list">${itemsHTML}</div> <div class="order-footer"> <button class="remove-order-btn" onclick="removeOrder(${
+              order.id
+            })">Remove Order</button> <span class="order-total"> Total: ₹${order.total.toLocaleString(
+              "en-IN"
+            )} </span> </div> </div>`;
           });
         }
         historySection.innerHTML = contentHTML;
         historySection.style.display = "flex";
       }
 
-      function addOrderToHistory() {
-        const total = checkoutItems.reduce((sum, item) => {
+      // Modified to accept items argument
+      function addOrderToHistory(items) {
+        const total = items.reduce((sum, item) => {
           const price = parseInt(item.price.replace(/[₹,]/g, ""));
           return sum + price * item.quantity;
         }, 0);
-
         const newOrder = {
           id: Date.now(),
-          items: [...checkoutItems],
+          items: [...items],
           total: total,
           status: "Processing",
         };
@@ -2561,6 +2742,7 @@
       }
 
       function removeOrder(orderId) {
+        /* Function remains the same */
         const orderIndex = orderHistory.findIndex(
           (order) => order.id === orderId
         );
@@ -2576,20 +2758,19 @@
       }
 
       function saveOrderHistory() {
+        /* Function remains the same */
         try {
           localStorage.setItem(
             "aaravStoreOrders",
             JSON.stringify(orderHistory)
           );
         } catch (e) {
-          console.error(
-            "Could not access localStorage. Order history will not be saved.",
-            e
-          );
+          console.error("Could not save order history.", e);
         }
       }
 
       function loadOrderHistory() {
+        /* Function remains the same */
         try {
           const savedOrders = localStorage.getItem("aaravStoreOrders");
           if (savedOrders) {
@@ -2601,51 +2782,47 @@
             }
           });
         } catch (e) {
-          console.error(
-            "Could not access localStorage. Order history will not be saved.",
-            e
-          );
-          showNotification(
-            "Could not load order history. This might be due to browser settings.",
-            "error"
-          );
+          console.error("Could not load order history.", e);
+          showNotification("Could not load order history.", "error");
         }
       }
 
       function simulateDeliveryUpdateFor(orderId) {
+        /* Function remains the same */
         const order = orderHistory.find((o) => o.id === orderId);
         if (!order) return;
-
         const updateStatus = (newStatus, delay) => {
           setTimeout(() => {
             const currentOrder = orderHistory.find((o) => o.id === orderId);
-            if (currentOrder) {
+            if (currentOrder && currentOrder.status !== "Delivered") {
+              // Add check to prevent update after delivery
               currentOrder.status = newStatus;
               saveOrderHistory();
               if (
                 document.getElementById("orderHistorySection").style.display ===
                 "flex"
               ) {
-                showOrderHistory();
+                showOrderHistory(); // Refresh view if currently visible
               }
             }
           }, delay);
         };
-
+        // Simple sequential status update simulation
         if (order.status === "Processing") {
-          updateStatus("Shipped", 40000);
-          updateStatus("Out for Delivery", 80000);
-          updateStatus("Delivered", 120000);
-        } else if (order.status === "Shipped") {
+          updateStatus("Shipped", 20000);
           updateStatus("Out for Delivery", 40000);
-          updateStatus("Delivered", 80000);
-        } else if (order.status === "Out for Delivery") {
+          updateStatus("Delivered", 60000);
+        } else if (order.status === "Shipped") {
+          updateStatus("Out for Delivery", 20000);
           updateStatus("Delivered", 40000);
+        } else if (order.status === "Out for Delivery") {
+          updateStatus("Delivered", 20000);
         }
       }
 
       // ===== 6. UTILITY & HELPER FUNCTIONS =====
       function findProduct(productName, subcategoryName) {
+        /* Function remains the same */
         for (const categoryKey in productData) {
           const subcategory = productData[categoryKey].subcategories.find(
             (sub) => sub.name === subcategoryName
@@ -2661,6 +2838,7 @@
       }
 
       function refreshProductView(subcategoryName) {
+        /* Function remains the same */
         const detailsHeader = document.querySelector("#detailsSection h3");
         if (
           detailsHeader &&
@@ -2680,35 +2858,45 @@
       }
 
       function getCategoryKeyByName(categoryName) {
+        /* Function remains the same */
         for (const key in productData) {
           if (productData[key].name === categoryName) return key;
         }
-        return "electronics";
+        return "electronics"; // Default fallback
       }
 
       function showNotification(message, type = "info") {
+        /* Function remains the same */
         const container = document.getElementById("notificationContainer");
         const notification = document.createElement("div");
         notification.className = `notification notification-${type}`;
         notification.textContent = message;
         container.appendChild(notification);
-        setTimeout(() => notification.remove(), 3000);
+        setTimeout(() => notification.remove(), 3000); // Auto remove after 3s
       }
 
       // ===== 7. SEARCH FUNCTIONALITY =====
-      function searchProducts() {
+      function handleSearchInput(event) {
+        /* Function remains the same */
         const query = document
           .getElementById("searchInput")
           .value.toLowerCase();
+        searchProducts(); // Filter results on keyup
+        if (event.key === "Enter" && query.length > 0) {
+          saveSearchHistory(query); // Save on Enter
+          hideSearchHistory();
+        }
+      }
 
+      function searchProducts() {
+        /* Function remains the same */
+        const query = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
         if (query.length === 0) {
           showHomePage();
           return;
         }
-        if (query.length < 2) {
-          return;
-        }
-
         let results = [];
         for (const catKey in productData) {
           productData[catKey].subcategories.forEach((sub) => {
@@ -2730,19 +2918,17 @@
       }
 
       function displaySearchResults(results, query) {
+        /* Function remains the same */
         hideAllSections();
         const detailsSection = document.getElementById("detailsSection");
         detailsSection.style.display = "block";
-
         if (results.length === 0) {
           detailsSection.innerHTML = `<h3 style="text-align:center;">No results found for "${query}"</h3>`;
           return;
         }
-
         detailsSection.innerHTML = `<h3 style="text-align:center;">Search Results for "${query}"</h3>`;
         let productList = document.createElement("div");
         productList.className = "product-list";
-
         results.forEach((product) => {
           let stockClass = product.stock > 0 ? "stock-high" : "stock-out";
           let stockText =
@@ -2750,34 +2936,168 @@
           const escapedProductName = product.name.replace(/'/g, "\\'");
           const productCard = document.createElement("div");
           productCard.className = "product-card";
-          productCard.innerHTML = `
-                <img src="${product.image}" alt="${
+          productCard.innerHTML = ` <img src="${product.image}" alt="${
             product.name
-          }" loading="lazy"/>
-                <h4>${product.name}</h4>
-                <div class="product-specs">${product.specs}</div>
-                <div class="product-price">${product.price}</div>
-                <div class="product-stock ${stockClass}">${stockText}</div>
-                <div class="product-buttons">
-                    <button class="btn-buy-now ${
-                      product.stock === 0 ? "btn-disabled" : ""
-                    }" onclick="buyNow('${escapedProductName}', '${
+          }" loading="lazy"/> <h4>${
+            product.name
+          }</h4> <div class="product-specs">${
+            product.specs
+          }</div> <div class="product-price">${
             product.price
-          }', '${product.subcategoryName}')" ${
+          }</div> <div class="product-stock ${stockClass}">${stockText}</div> <div class="product-buttons"> <button class="btn-buy-now ${
+            product.stock === 0 ? "btn-disabled" : ""
+          }" onclick="buyNow('${escapedProductName}', '${product.price}', '${
+            product.subcategoryName
+          }')" ${
             product.stock === 0 ? "disabled" : ""
-          }>Buy Now</button>
-                    <button class="btn-add-cart ${
-                      product.stock === 0 ? "btn-disabled" : ""
-                    }" onclick="addToCart('${escapedProductName}', '${
-            product.price
-          }', '${product.subcategoryName}')" ${
+          }>Buy Now</button> <button class="btn-add-cart ${
+            product.stock === 0 ? "btn-disabled" : ""
+          }" onclick="addToCart('${escapedProductName}', '${product.price}', '${
+            product.subcategoryName
+          }')" ${
             product.stock === 0 ? "disabled" : ""
-          }>Add to Cart</button>
-                </div>`;
+          }>Add to Cart</button> </div>`;
           productList.appendChild(productCard);
         });
         detailsSection.appendChild(productList);
       }
+
+      // Search History Functions
+      function loadSearchHistory() {
+        /* Function remains the same */
+        const savedHistory = localStorage.getItem("aaravSearchHistory");
+        if (savedHistory) {
+          searchHistory = JSON.parse(savedHistory);
+        }
+      }
+      function saveSearchHistory(term) {
+        /* Function remains the same */
+        if (!term || term.length === 0) return;
+        term = term.toLowerCase();
+        const existingIndex = searchHistory.indexOf(term);
+        if (existingIndex > -1) {
+          searchHistory.splice(existingIndex, 1);
+        }
+        searchHistory.unshift(term);
+        searchHistory = searchHistory.slice(0, 5); // Keep last 5
+        localStorage.setItem(
+          "aaravSearchHistory",
+          JSON.stringify(searchHistory)
+        );
+      }
+      function showSearchHistory() {
+        /* Function remains the same */
+        const dropdown = document.getElementById("searchHistoryDropdown");
+        dropdown.innerHTML = "";
+        if (searchHistory.length === 0) {
+          dropdown.innerHTML =
+            '<div class="history-empty">No recent history</div>';
+        } else {
+          searchHistory.forEach((term) => {
+            const item = document.createElement("div");
+            item.className = "history-item";
+            item.textContent = term;
+            item.onclick = () => {
+              document.getElementById("searchInput").value = term;
+              searchProducts();
+              hideSearchHistory();
+            };
+            dropdown.appendChild(item);
+          });
+          dropdown.innerHTML +=
+            '<button id="clearHistoryBtn" onclick="clearSearchHistory()">Clear History</button>';
+        }
+        dropdown.style.display = "block";
+      }
+      function hideSearchHistory() {
+        /* Function remains the same */
+        document.getElementById("searchHistoryDropdown").style.display = "none";
+      }
+      function clearSearchHistory() {
+        /* Function remains the same */
+        searchHistory = [];
+        localStorage.removeItem("aaravSearchHistory");
+        hideSearchHistory();
+      }
+
+      // ===== NEW/MODIFIED: Auto Feedback Functions =====
+
+      // Show feedback form after successful order
+      function showAutoFeedbackForm(orderedItems) {
+        // Auto-fill product names
+        const productNames = orderedItems.map((item) => item.name).join(", ");
+        document.getElementById("autoFeedbackProduct").value = productNames;
+
+        // Optionally pre-fill name/email if customer details were entered
+        const custName = document.getElementById("fullName").value;
+        const custEmail = document.getElementById("email").value;
+        if (custName)
+          document.getElementById("autoFeedbackName").value = custName;
+        if (custEmail)
+          document.getElementById("autoFeedbackEmail").value = custEmail;
+
+        // Show the feedback modal
+        document.getElementById("autoFeedbackModal").style.display = "block";
+      }
+
+      function closeAutoFeedbackForm() {
+        document.getElementById("autoFeedbackForm").reset(); // Reset form on close
+        document.getElementById("autoFeedbackModal").style.display = "none";
+      }
+
+      // Handle submission of the *automatic* feedback form
+      function handleAutoFeedbackSubmit(event) {
+        event.preventDefault(); // Stop page reload
+
+        // 1. Get data from the auto-feedback form
+        const name = document.getElementById("autoFeedbackName").value;
+        const email = document.getElementById("autoFeedbackEmail").value;
+        const product = document.getElementById("autoFeedbackProduct").value; // Already filled
+        const rating = document.getElementById("autoFeedbackRating").value;
+        const comments = document.getElementById("autoFeedbackComments").value;
+
+        const feedbackData = {
+          name: name,
+          email: email,
+          product: product, // Save the auto-filled product name(s)
+          rating: rating,
+          comments: comments,
+          date: new Date().toLocaleString(), // Add timestamp
+          type: "Post-Order", // Mark as post-order feedback
+        };
+
+        // 2. Save feedback details in local storage
+        try {
+          // Use a different key or add to the existing one
+          let allFeedback =
+            JSON.parse(localStorage.getItem("userFeedback")) || [];
+          allFeedback.push(feedbackData);
+          localStorage.setItem("userFeedback", JSON.stringify(allFeedback));
+        } catch (e) {
+          console.error("Could not save feedback to localStorage", e);
+          showNotification("Could not save feedback.", "error"); // Inform user
+        }
+
+        // 3. Close the feedback form modal
+        closeAutoFeedbackForm();
+
+        // 4. Display thank-you message popup
+        showThankYouPopup();
+      }
+
+      // Renamed function to show the "Thank You" popup
+      function showThankYouPopup() {
+        document.getElementById("feedbackModal").style.display = "block";
+      }
+
+      // Renamed function to close the "Thank You" popup
+      function closeThankYouPopup() {
+        document.getElementById("feedbackModal").style.display = "none";
+      }
+
+      // ===== REMOVED: Old standalone feedback functions =====
+      // handleFeedbackSubmit, showFeedbackPopup, closeFeedbackPopup are removed
+      // as the form is now modal-based and triggered automatically.
     </script>
   </body>
 </html>
